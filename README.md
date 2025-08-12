@@ -1,68 +1,98 @@
-# 🧾 Inventory Management System (Backend)
+# 📦 Database Task - REST API with Express.js & MongoDB
 
-A simple backend project using **ExpressJS** and **MongoDB** for managing inventory items.
+## 📌 Assignment Title
+**Database Task**
 
-## 📦 Features
-
-- ExpressJS server running on port 3000
-- MongoDB connection using Mongoose
-- REST API to add and view items
-- Middleware for logging and 404 error handling
-- Tested using Postman
+## 🎯 Objective
+Create a REST API using **Mongoose Schema** and **Model** to perform CRUD operations on a MongoDB database.
 
 ---
 
-## 🚀 How to Run
+## 🛠 Tech Stack
+- **Node.js** - JavaScript runtime
+- **MongoDB** - NoSQL database
+- **Mongoose** - ODM for MongoDB
+- **Nodemon** - Development tool for automatic server restart
 
-### 1. Clone the Repository
+---
 
+## 🚀 Features
+- Create, Read, Update, and Delete posts.
+- Schema-based data model with **Mongoose**.
+- REST API endpoints for easy integration.
+
+---
+
+## 📂 Project Structure
+```
+project/
+│── server.js
+│── package.json
+│── routes/
+│   └── postRoutes.js
+│── models/
+│   └── postModel.js
+│── .env
+```
+---
+
+## ⚙️ Installation & Setup
+
+1️⃣ Clone the repository:
 ```bash
-git clone https://github.com/your-username/inventory-backend.git
-cd inventory-backend
+git clone <your-repo-link>
 ```
 
-### 2. Install Dependencies
-
+2️⃣ Install dependencies:
 ```bash
 npm install
 ```
 
-### 3. Set up MongoDB
-
-- Use **MongoDB Atlas** or **Compass**
-- Create a `.env` file or directly paste the connection string in your `db.js`
-
-Example MongoDB URL:
-
+3️⃣ Create a `.env` file and add your MongoDB connection string:
 ```
-mongodb+srv://<username>:<password>@cluster0.mongodb.net/inventory
+MONGODB_URI=your_mongodb_connection_string
+PORT=3000
 ```
 
-## 🔄 API Endpoints
+4️⃣ Start the server:
+```bash
+npm run dev
+```
 
-### ➕ Create Item
+---
 
-- **POST** `/items`
-- Body (JSON):
+## 📡 API Endpoints
+
+| Method | Endpoint       | Description |
+|--------|---------------|-------------|
+| GET    | `/getPosts`   | Retrieve all posts |
+| POST   | `/addPosts`   | Add a new post |
+| DELETE | `/delPosts`   | Delete a post by ID |
+| PATCH  | `/post/:id`   | Update a post by ID |
+
+---
+
+## 📑 Example API Usage
+
+**POST /addPosts**
 ```json
 {
-  "name": "Laptop",
-  "quantity": 10,
-  "price": 599.99
+  "title": "My First Post",
+  "content": "This is the content of the post."
 }
 ```
 
-### 📃 Get All Items
-
-- **GET** `/items`
-
-### ⚙️ Health Check
-
-- **GET** `/health` → returns `"Server is healthy"`
-
-### 🏠 Root
-
-- **GET** `/` → returns `"Inventory API is Running"`
+**Response:**
+```json
+{
+  "message": "Post created successfully",
+  "data": {
+    "_id": "60f9f3b5e8b9a20015a2c9b1",
+    "title": "My First Post",
+    "content": "This is the content of the post."
+  }
+}
+```
 
 ---
 
@@ -70,41 +100,11 @@ mongodb+srv://<username>:<password>@cluster0.mongodb.net/inventory
 
 API tested using Postman. Screenshots of API requests and responses:
 
-![alt text](./media/base)
-![alt text](./media/get-items.png)
-![alt text](./media/post-items.png)
-![alt text](./media/health.png)
+![alt text](./media/getposts.png)
+![alt text](./media/addpost.png)
+![alt text](./media/patch.png)
+![alt text](./media/delete.png)
 
 ---
 
-## 📁 Project Structure
 
-```
-.
-├── controllers/
-│   ├── baseController.js
-│   ├── healthController.js
-│   └── invController.js
-├── media/
-├── middlewares/
-│   ├── HandleError.js
-│   ├── log.js
-│   └── validate.js
-├── models/
-│   └── invModal.js
-├── routes/
-│   ├── baseRoute.js
-│   ├── healthRoute.js
-│   └── invRoute.js
-├── .env
-├── db.js
-├── package.json
-├── package-lock.json
-└── README.md
-```
-
----
-
-## 🧑‍💻 Author
-
-- Developed by Mohammed Safwan
